@@ -1,0 +1,54 @@
+[project]
+name = "apoia-me-django"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Daniel Alves", email = "alves.daniel4320@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "django>=6.1.4",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 88
+target-version = "py314"
+
+[tool.coverage.run]
+source = ["."]
+omit = [
+    "*/migrations/*",
+    "*/templates/*",
+    "*/tests/*",
+    "*/config/*",
+    "manage.py",
+    "*/settings*",
+    "*/wsgi.py",
+    "*/asgi.py",
+    "*/venv/*",
+    "*/.venv/*",
+]
+
+[tool.coverage.report]
+fail_under = 95
+show_missing = true
+skip_empty = true
+
+[project.scripts]
+apoia-me-django = "apoia_me_django:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "coverage>=7.18.0",
+    "pip-audit>=2.10.1",
+    "pre-commit>=4.7.0",
+    "ruff>=0.17.6",
+]
