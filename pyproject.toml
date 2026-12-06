@@ -33,6 +33,9 @@ omit = [
     "*/.venv/*",
 ]
 
+[tool.ruff.lint.per-file-ignores]
+"**/migrations/*.py" = ["ALL"]
+
 [tool.coverage.report]
 fail_under = 95
 show_missing = true
