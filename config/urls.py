@@ -17,8 +17,12 @@ Including another URLconf
 
 from django.urls import path
 
+from accounts.views import AccountView
 from core.views import HomeView
+from organizations.views import OrganizationView
 
 urlpatterns = [
     path("", HomeView.as_view(), name="home"),
+    path("auth/register", OrganizationView.as_view(), name="register"),
+    path("auth/login", AccountView.as_view(), name="login"),
 ]

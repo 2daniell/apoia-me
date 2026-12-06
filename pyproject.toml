@@ -18,6 +18,9 @@ package = false
 line-length = 88
 target-version = "py314"
 
+[tool.ruff.lint]
+ignore = ["RUF012"]
+
 [tool.coverage.run]
 source = ["."]
 omit = [

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="min-h-screen flex items-center justify-center px-4 py-12">
+    <div class="w-full max-w-md">
+
+        <a href="/" class="flex justify-center items-end select-none cursor-pointer">
+            <span class="text-3xl font-extrabold text-purple-700 transform -skew-x-12">Apoia</span>
+            <span class="text-3xl font-extrabold text-black">.</span>
+            <span class="text-md text-black font-semibold transform -skew-x-12">Me</span>
+        </a>
+
+        <h1 class="text-3xl font-bold text-center mb-8 text-gray-900">
+            Criar sua conta
+        </h1>
+
+        <form method="post" class="space-y-5">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg">
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <div>
+                    <label for="{{ field.id_for_label }}" class="block mb-2 font-medium text-gray-700">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <p class="text-red-600 text-sm mt-1">
+                            {{ error }}
+                        </p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <button
+                type="submit"
+                class="w-full bg-purple-700 hover:bg-purple-800 text-white py-3 rounded-lg font-bold transition"
+            >
+                Criar conta
+            </button>
+        </form>
+
+        <p class="text-center text-gray-600 mt-6">
+            Já tem uma conta?
+            <a href="/auth/login" class="text-purple-700 font-semibold hover:underline">
+                Entrar
+            </a>
+        </p>
+
+    </div>
+</div>
+{% endblock %}

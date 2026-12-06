@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center px-6">
+    <div class="w-full max-w-sm">
+
+        <a href="/" class="flex justify-center items-end select-none cursor-pointer">
+            <span class="text-3xl font-extrabold text-purple-700 transform -skew-x-12">Apoia</span>
+            <span class="text-3xl font-extrabold text-black">.</span>
+            <span class="text-md text-black font-semibold transform -skew-x-12">Me</span>
+        </a>
+
+        <h1 class="text-2xl font-bold text-center text-gray-900 mb-8">
+            Entrar na sua conta
+        </h1>
+
+        <form method="post" class="space-y-5">
+
+            <div>
+                <label for="email" class="block mb-2 text-sm font-semibold text-gray-700">
+                    Email
+                </label>
+                <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    required
+                    class="w-full px-4 py-3 border border-gray-300 rounded-md text-gray-900 placeholder-gray-400
+                           focus:outline-none focus:border-purple-700 focus:ring-1 focus:ring-purple-700"
+                    placeholder="Seu email"
+                />
+            </div>
+
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <label for="password" class="text-sm font-semibold text-gray-700">
+                        Senha
+                    </label>
+                    <a href="#" class="text-sm font-semibold text-purple-700 hover:text-purple-800">
+                        Esqueceu a senha?
+                    </a>
+                </div>
+                <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    autocomplete="current-password"
+                    required
+                    class="w-full px-4 py-3 border border-gray-300 rounded-md text-gray-900 placeholder-gray-400
+                           focus:outline-none focus:border-purple-700 focus:ring-1 focus:ring-purple-700"
+                    placeholder="Sua senha"
+                />
+            </div>
+
+            <button
+                type="submit"
+                class="w-full bg-purple-700 hover:bg-purple-800 text-white py-3 rounded-md
+                       font-bold transition-colors focus:outline-none focus:ring-2
+                       focus:ring-purple-700 focus:ring-offset-2"
+            >
+                Entrar
+            </button>
+        </form>
+
+        <p class="text-center text-gray-600 mt-8">
+            Não tem conta?
+            <a href="/auth/register" class="ml-1 text-purple-700 font-semibold hover:text-purple-800">
+                Criar conta
+            </a>
+        </p>
+    </div>
+</div>
+{% endblock %}
